@@ -1,6 +1,6 @@
 # Индекс документации
 
-Проверено 2026-11-09 по исходникам проекта `02-lesson`. Описания текущей
+Предыдущее полное покрытие датировано 2026-11-09. При изменении локального E2E 2026-11-30 индекс частично обновлён; повторная полная сверка всех документов и диаграмм не завершена. Описания текущей
 реализации сверены с кодом; наличие SQL-файла само по себе не подтверждает,
 что миграция применена в удалённом Supabase-проекте. Отдельная проверка
 связанного проекта подтвердила обе RAG-миграции, публикацию articles, knowledge-admin
@@ -8,7 +8,7 @@
 и восемь реальных запросов RAG. Webhook отвечает по статьям; без информации
 возвращает «Мы обрабатываем ваш запрос». Groq используется вместе с native gte-small.
 Проверена регистрация Telegram webhook; тестовые сообщения в реальные чаты
-не отправлялись.
+не отправлялись. Утверждение выше об ответе при отсутствии статей устарело: сейчас бот использует Groq с историей клиента, как указано в `AGENTS.md` и `rag-runtime.md`.
 
 ## Руководства проекта
 
@@ -17,6 +17,7 @@
 | [`../README.md`](../README.md) | Пользовательский сценарий, доступ операторов и локальная серверная прослойка с зашифрованной HttpOnly cookie. |
 | [`../AGENTS.md`](../AGENTS.md) | Карта архитектуры и контрактов: React Router, `/api` для cookie-сессии, JWT в Edge Functions и RLS для Realtime. |
 | [`../web-messenger/AGENTS.md`](../web-messenger/AGENTS.md) | Правила page-first FSD, React Query, Zustand и `react-hook-form`; карта клиентских вызовов `/api`. |
+| [`local-e2e.md`](local-e2e.md) | Локальный Supabase, тестовый оператор и Playwright: `../supabase/seed.sql`, `../playwright.config.ts`, `../e2e/`. |
 | [`../.codex/skills/register-telegram-webhook/SKILL.md`](../.codex/skills/register-telegram-webhook/SKILL.md) | Безопасная инструкция для подключения личного Telegram-бота к отдельному Supabase-проекту. Сверена со скриптом `../.codex/skills/register-telegram-webhook/scripts/register-webhook.mjs`: ввод секретов скрытый и интерактивный, перед записью требуется подтверждение. |
 
 ## Работа со статьями и MCP
@@ -37,7 +38,7 @@
 
 | Файл | Решение | Текущая связь с кодом |
 | --- | --- | --- |
-| [`adr/0001-no-local-supabase-stack.md`](adr/0001-no-local-supabase-stack.md) | Не запускать полный стек `supabase start`; использовать CLI для миграций и публикации функций. | Команды CLI есть в `../package.json`; тест webhook запускается Node.js. Запись соответствует текущему рабочему соглашению. |
+| [`adr/0001-no-local-supabase-stack.md`](adr/0001-no-local-supabase-stack.md) | Историческое решение не запускать локальный стек, заменено для интеграционных и E2E-проверок. | См. `local-e2e.md`. |
 | [`adr/0002-enable-realtime-for-messages.md`](adr/0002-enable-realtime-for-messages.md) | Историческое решение об анонимном Realtime. | Анонимное чтение отменено миграцией `../supabase/migrations/20261019101411_restrict_panel_access_to_operators.sql`; текущая подписка передаёт JWT оператора. |
 
 ## Диаграммы

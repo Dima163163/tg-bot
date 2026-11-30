@@ -188,6 +188,7 @@
 | `npm run build` | TypeScript-проверка и production-сборка панели. |
 | `npm test` | Тесты webhook, CRUD статей, embeddings и подготовки SQL для MCP с подменой внешних HTTP-границ; это **не** проверка UI и **не** запуск SQL-теста. |
 | `npm run test:articles` | Адресные тесты API статей, провайдера и MCP-подготовки. |
+| `npm run test:e2e` | Playwright: вход локального оператора через локальный Supabase Auth; предварительная настройка — `docs/local-e2e.md`. |
 | `npm run functions:serve` | Локальный запуск функции `webhook`; команда использует локальный `.env`. |
 | `node .codex/skills/register-telegram-webhook/scripts/register-webhook.mjs` | Интерактивная регистрация личного бота и его секретов; запускает сам коллега в своём терминале после развёртывания функции. |
 
