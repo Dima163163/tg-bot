@@ -5,3 +5,5 @@
 node_modules/
 web-messenger/dist/
 supabase/.temp/
+playwright-report/
+test-results/
